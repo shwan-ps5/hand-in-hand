@@ -4,7 +4,7 @@
 
 ![Two skaters meet, take hands, and draw loops of light round the lanterns](docs/media/play.webp)
 
-**[Download the 30 second trailer, with the waltz](https://github.com/shwan-ps5/hand-in-hand/raw/main/docs/media/hand-in-hand-trailer.mp4)** (8 MB). Skated by the game's own scripted pair.
+**[Full HD trailer, with the waltz (22 MB)](https://github.com/shwan-ps5/hand-in-hand/releases/download/01.000.000/hand-in-hand-trailer-1080p.mp4)**. [Smaller version](https://github.com/shwan-ps5/hand-in-hand/raw/main/docs/media/hand-in-hand-trailer.mp4) (9 MB). Skated by the game's own scripted pair.
 
 A small skating game for two people and one controller, for a jailbroken PS5. Your skates leave lines that glow for a while; close a loop around a lantern
 and it lights. The lines of both skaters count together. Hold a shoulder button near each other to take hands, swing round, let go and fly.
