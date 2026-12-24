@@ -2,7 +2,9 @@
 
 *The pond froze over in the night. One of them could not sleep. Neither could the other.*
 
-![The two of them on the pond, every lantern lit](docs/images/night.jpg)
+![Two skaters meet, take hands, and draw loops of light round the lanterns](docs/media/play.webp)
+
+**[Download the 30 second trailer, with the waltz](https://github.com/shwan-ps5/hand-in-hand/raw/main/docs/media/hand-in-hand-trailer.mp4)** (8 MB). Skated by the game's own scripted pair.
 
 A small skating game for two people and one controller, for a jailbroken PS5. Your skates leave lines that glow for a while; close a loop around a lantern
 and it lights. The lines of both skaters count together. Hold a shoulder button near each other to take hands, swing round, let go and fly.
@@ -14,7 +16,7 @@ and it lights. The lines of both skaters count together. Hold a shoulder button 
 
 | | | |
 | --- | --- | --- |
-| ![One great loop](docs/images/whole-pond.jpg) | ![Two colours](docs/images/two-colours.jpg) | ![All out late](docs/images/all-out-late.jpg) |
+| ![Every lantern lit](docs/images/night.jpg) | ![Two colours](docs/images/two-colours.jpg) | ![All out late](docs/images/all-out-late.jpg) |
 
 **Made to be played by many**: share one controller, a stick each, or play both yourself. Your partner can mirror you, so one stick is enough. Lines can glow
 longer, and hands can be held with one press. None of it costs anything.

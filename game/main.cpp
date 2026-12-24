@@ -608,7 +608,8 @@ struct Auto {
 int main(int argc, char **argv) {
   int w = 1920, h = 1080, start = -1;
   double shotAt = -1;
-  const char *shot = nullptr;
+  const char *shot = nullptr, *video = nullptr;
+  double filmFor = 0;
   std::string want;
   float cam[3] = {0, 0, 1};
   int bare = 0;
@@ -616,6 +617,7 @@ int main(int argc, char **argv) {
     const std::string a = argv[i];
     if (a == "--pond" && i + 1 < argc) start = std::atoi(argv[++i]) - 1;
     else if (a == "--shot" && i + 2 < argc) shotAt = std::atof(argv[i + 1]), shot = argv[i + 2], i += 2;
+    else if (a == "--video" && i + 3 < argc) video = shot = argv[i + 1], shotAt = std::atof(argv[i + 2]), filmFor = std::atof(argv[i + 3]), i += 3;  // out.mp4 FROM SECONDS, with sound
     else if (a == "--size" && i + 2 < argc) w = std::atoi(argv[i + 1]), h = std::atoi(argv[i + 2]), i += 2;
     else if (a == "--screen" && i + 1 < argc) want = argv[++i];
     else if (a == "--camera" && i + 3 < argc) { for (float &c : cam) c = (float)std::atof(argv[++i]); }
@@ -650,6 +652,31 @@ int main(int argc, char **argv) {
   if (want == "ending") enter(Story, (int)levels().size() - 1, false), go(Ending);
   double last = platform::seconds(), logged = last, busy = 0, worst = 0;
   int frames = 0;
+#ifndef PLATFORM_PS5
+  if (video) {
+    platform::poll();
+    const int W = platform::width(), H = platform::height();
+    const std::string out = video, raw = out + ".f32", pic = out + ".v.mp4";
+    char cmd[1024];
+    std::snprintf(cmd, sizeof cmd, "ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s %dx%d -r 60 -i - -vf vflip -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p '%s'", W, H, pic.c_str());
+    FILE *v = popen(cmd, "w"), *snd = std::fopen(raw.c_str(), "wb");
+    if (!v || !snd) return 1;
+    std::vector<unsigned char> px((size_t)W * H * 3);
+    std::vector<float> au(1600);
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    for (double t = 0; t < shotAt + filmFor && !quit; t += 1 / 60.0) {
+      now = t, update(1 / 60.0f, {}, {}), fill(au.data(), 800);
+      if (t < shotAt) continue;
+      render::begin(W, H), draw(), render::end();
+      glReadPixels(0, 0, W, H, GL_RGB, GL_UNSIGNED_BYTE, px.data());
+      std::fwrite(px.data(), 1, px.size(), v), std::fwrite(au.data(), 4, 1600, snd);
+    }
+    std::fclose(snd);
+    if (pclose(v)) return 1;
+    std::snprintf(cmd, sizeof cmd, "ffmpeg -loglevel error -y -i '%s' -f f32le -ar 48000 -ac 2 -i '%s' -c:v copy -c:a aac -b:a 256k -shortest '%s' && rm '%s' '%s'", pic.c_str(), raw.c_str(), video, pic.c_str(), raw.c_str());
+    return std::system(cmd) ? 1 : 0;
+  }
+#endif
   if (shot) for (double t = 0; t < shotAt; t += 1 / 60.0) now = t, update(1 / 60.0f, {}, {});
   while (platform::poll() && !quit) {
     const double t0 = platform::seconds();
