@@ -1,5 +1,5 @@
 // name, first words, lamps {{x, y}, group}, rocks, thin ice, falling snow {{x, y}, r}, swans, little ones {{from}, {to}, speed}, loops that solve it {x, y, rx, ry, child}, par (s)
-{"FIRST ICE", "SKATE A LOOP AROUND THE LANTERN", {{{0, 0}}}, {}, {}, {}, {}, {}, {{0, 0, 2.6f, 2.2f}}, 20},
+{"FIRST ICE", "LEFT STICK: RED COAT. RIGHT STICK: BLUE COAT", {{{0, 0}}}, {}, {}, {}, {}, {}, {{0, 0, 2.6f, 2.2f}}, 20},
 {"ONE EACH", "TWO LANTERNS, TWO SKATERS", {{{-8, 0}}, {{8, 0}}}, {}, {}, {}, {}, {}, {{-8, 0, 2.2f, 2}, {8, 0, 2.2f, 2}}, 25},
 {"TOGETHER", "THE SAME COLOUR WANTS THE SAME LOOP. ONE HALF EACH?", {{{-4, 0}, 1}, {{4, 0}, 1}}, {}, {}, {}, {}, {}, {{0, 0, 6.6f, 2.8f}}, 25},
 {"ROCKS", "GO ROUND, OR TAKE THE ROCK INTO THE LOOP", {{{-7, -2}}, {{0, 2}}, {{7, -2}}}, {{{-5, 1}, 1}, {{3, -2}, 1.1f}, {{10, 0.5f}, 0.8f}}, {}, {}, {}, {}, {{-7.6f, -2, 2, 2}, {-0.6f, 2, 2.2f, 1.9f}, {7, -2, 2, 1.8f}}, 40},

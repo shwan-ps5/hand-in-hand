@@ -264,7 +264,7 @@ void drawHint() {
   for (const Ring &r : l.rings) if (!Bot::solved(game, r)) {
     const P c = Bot::centre(game, r);
     const int n = (int)((r.rx + r.ry) * 5);
-    for (int i = 0; i < n; i++) { const float t = 6.28319f * i / n, on = a * (0.35f + 0.65f * std::pow(0.5f + 0.5f * std::sin(t * 2 - now * 4), 2.0f)); render::dot(sx(c.x + r.rx * std::cos(t)), sy(c.y + r.ry * std::sin(t)), 4, 4, 0, {1.3f, 1.2f, 0.8f, on}); }
+    for (int i = 0; i < n; i++) { const float t = 6.28319f * i / n, on = a * (0.35f + 0.65f * std::pow(0.5f + 0.5f * std::sin(t * 2 - now * 4), 2.0f)); render::dot(sx(c.x + r.rx * std::cos(t)), sy(c.y + r.ry * std::sin(t)), 7, 7, 0, {1.5f, 1.3f, 0.8f, on}), render::glow(sx(c.x + r.rx * std::cos(t)), sy(c.y + r.ry * std::sin(t)), 26, {0.5f * on, 0.42f * on, 0.22f * on}); }
     return;
   }
 }
@@ -369,6 +369,11 @@ void draw() {
         const float a = std::clamp(9 - since, 0.0f, 1.0f);
         static const char *who[2][2] = {{"LEFT STICK", "RIGHT STICK"}, {"LEFT STICK", "MIRRORS YOU"}};
         for (int i = 0; i < 2; i++) { const P p = game.skater[i].at; render::text(who[saved.partner][i], sx(p.x) + (i ? 24 : -24), sy(p.y) - 112, 26, {kLine[i].r, kLine[i].g, kLine[i].b, a}, i ? -1 : 1); }
+      }
+      if (const float a = std::clamp(since < 1 ? since * 2 : 5.0f - since, 0.0f, 1.0f); a > 0) {
+        static const char *big[] = {"SKATE A LOOP AROUND THE LANTERN", "LIGHT BOTH LANTERNS", "ONE LOOP AROUND BOTH"};
+        const std::string s = room < 3 ? big[room] : game.lamps.size() > 1 ? "LIGHT ALL " + std::to_string(game.lamps.size()) + " LANTERNS" : "LIGHT THE LANTERN";
+        plate(212, render::textWidth(s, 60) + 110, 104, a), render::text(s, 960, 233, 60, {kWarm.r, kWarm.g, kWarm.b, a});
       }
       if (room == 2 && since < 9) for (int i = 0; i < 1; i++) { const P m = (game.skater[0].at + game.skater[1].at) * 0.5f; if (len(game.skater[0].at - game.skater[1].at) < 3) plate(956, 760, 50, 1), render::text("HOLD R1 TO TAKE HANDS, LET GO TO FLY", 960, 966, 28, kCold); (void)m; }
     }
@@ -493,7 +498,14 @@ void step(float dt, const platform::Pad &pad, const platform::Pad &two, bool byB
     if (t >= 19.5f) bot.sticks(game, l, dt, s);
     if (game.done) hands = true, to(0, {-0.75f + 5 * std::sin(t * 0.7f), 3.4f}, 0.5f), to(1, {0.75f + 5 * std::sin(t * 0.7f), 3.4f}, 0.5f);
   } else if (byBot) {
-    if (mode == Story && !game.done) bot.sticks(game, l, dt, s);
+    if (mode == Endless) {  // the nearest dark lantern, until it is lit
+      const Lamp *best = nullptr;
+      const P c = (game.skater[0].at + game.skater[1].at) * 0.5f;
+      const bool keep = !own.rings.empty() && !Bot::solved(game, own.rings[0]);
+      for (const Lamp &q : game.lamps) if (!q.lit && (!best || len(q.at - c) < len(best->at - c))) best = &q;
+      if (!keep) { own.rings.clear(), bot = Bot(); if (best) own.rings = {{best->at.x, best->at.y, 1.7f, 1.6f}}; }
+      if (!own.rings.empty()) bot.sticks(game, own, dt, s);
+    } else if (mode == Story && !game.done) bot.sticks(game, l, dt, s);
     else {  // hand in hand, slowly round
       const float t = (float)now * 0.45f;
       for (int i = 0; i < 2; i++) { const P goal = P{8 * std::cos(t) + (i ? 0.8f : -0.8f), 3.8f * std::sin(t)} - game.skater[i].at; const float m = std::max(0.01f, len(goal)); s[i] = goal * (0.6f * std::min(1.0f, m) / m); }
