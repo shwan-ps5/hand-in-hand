@@ -1,0 +1,13 @@
+// name, first words, lamps {{x, y}, group}, rocks, thin ice, falling snow {{x, y}, r}, swans, little ones {{from}, {to}, speed}, loops that solve it {x, y, rx, ry, child}, par (s)
+{"FIRST ICE", "SKATE A LOOP AROUND THE LANTERN", {{{0, 0}}}, {}, {}, {}, {}, {}, {{0, 0, 2.6f, 2.2f}}, 20},
+{"ONE EACH", "TWO LANTERNS, TWO SKATERS", {{{-8, 0}}, {{8, 0}}}, {}, {}, {}, {}, {}, {{-8, 0, 2.2f, 2}, {8, 0, 2.2f, 2}}, 25},
+{"TOGETHER", "THE SAME COLOUR WANTS THE SAME LOOP. ONE HALF EACH?", {{{-4, 0}, 1}, {{4, 0}, 1}}, {}, {}, {}, {}, {}, {{0, 0, 6.6f, 2.8f}}, 25},
+{"ROCKS", "GO ROUND, OR TAKE THE ROCK INTO THE LOOP", {{{-7, -2}}, {{0, 2}}, {{7, -2}}}, {{{-5, 1}, 1}, {{3, -2}, 1.1f}, {{10, 0.5f}, 0.8f}}, {}, {}, {}, {}, {{-7.6f, -2, 2, 2}, {-0.6f, 2, 2.2f, 1.9f}, {7, -2, 2, 1.8f}}, 40},
+{"THIN ICE", "DARK ICE HOLDS YOU WHILE YOU MOVE. DO NOT STOP ON IT", {{{-6, 0}}, {{6, 0}}, {{0, -3}}}, {}, {{{-6, 0}, 3}, {{6, 0}, 3}}, {}, {}, {}, {{-6, 0, 2.2f, 2}, {6, 0, 2.2f, 2}, {0, -3, 2.2f, 1.9f}}, 40},
+{"SLEEPING SWANS", "LET THEM SLEEP: NO SWAN INSIDE A LOOP", {{{-6, -1}}, {{0, 1}}, {{6, -1}}}, {}, {}, {}, {{-3, 0}, {3, 0}, {-9.5f, -1}, {9.5f, -1}}, {}, {{-6, -1, 1.7f, 2.2f}, {0, 1, 1.7f, 2.2f}, {6, -1, 1.7f, 2.2f}}, 45},
+{"SNOWFALL", "FALLING SNOW COVERS YOUR LINES. BE QUICK THERE", {{{-7, 0}}, {{7, 0}, 1}, {{3, 0}, 1}}, {}, {}, {{{-7, 0}, 3.6f}}, {}, {}, {{-7, 0, 1.8f, 1.6f}, {5, 0, 4, 2.2f}}, 40},
+{"THE LITTLE ONE", "SOMEBODY SMALL IS OUT LATE. SKATE AROUND THEM", {{{-9, 3}}, {{9, 3}}}, {}, {}, {}, {}, {{{-7, -2.5f}, {7, -2.5f}, 1.2f}}, {{0, 0, 2.1f, 1.9f, 0}, {-9, 3, 2, 1.8f}, {9, 3, 2, 1.8f}}, 45},
+{"TWO COLOURS", "GOLD WITH GOLD, ROSE WITH ROSE. LOOPS MAY CROSS", {{{-7, -2}, 1}, {{1, -2}, 1}, {{-1, 2.5f}, 2}, {{7, 2.5f}, 2}}, {{{11, -1}, 0.9f}}, {}, {}, {{8, -3}, {-8, 3}}, {}, {{-3, -2.4f, 6.2f, 2.3f}, {3, 2.9f, 6.2f, 2.3f}}, 50},
+{"BLACK WATER", "KEEP MOVING", {{{-9, 0}}, {{-3, -3}}, {{3, 3}}, {{9, 0}}}, {{{0, 0}, 1.2f}}, {{{-9, 0}, 3.2f}, {{-3, -3}, 3}, {{3, 3}, 3}, {{9, 0}, 3.2f}}, {}, {}, {}, {{-9, 0, 2.1f, 2}, {-3, -3, 2, 1.8f}, {3, 3, 2, 1.8f}, {9, 0, 2.1f, 2}}, 55},
+{"ALL OUT LATE", "THREE OF THEM, AND THE SWANS ARE ASLEEP", {}, {{{0, 0.5f}, 1}}, {}, {}, {{-5, 0.5f}, {5, 0.5f}}, {{{-10, -3.5f}, {-2, -3.5f}, 1}, {{10, -3.5f}, {2, -3.5f}, 1.2f}, {{-6, 4}, {6, 4}, 1.4f}}, {{0, 0, 2, 1.8f, 0}, {0, 0, 2, 1.8f, 1}, {0, 0, 2, 1.8f, 2}}, 60},
+{"THE WHOLE POND", "ALL OF THEM, IN ONE GREAT LOOP. YOU WILL NEED EACH OTHER", {{{-9, -1}, 1}, {{-4.5f, 2}, 1}, {{0, -2}, 1}, {{4.5f, 2}, 1}, {{9, -1}, 1}}, {}, {{{0, 5.2f}, 1.6f}}, {}, {}, {}, {{0, 0.3f, 11.6f, 5.0f}}, 60},
